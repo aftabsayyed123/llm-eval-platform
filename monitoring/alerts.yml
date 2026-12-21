@@ -1,0 +1,17 @@
+groups:
+  - name: llm-quality
+    rules:
+      - alert: LowGroundedness
+        # share of answers scoring below 0.8 over the last 30 minutes
+        expr: (sum by (app) (rate(llm_groundedness_bucket{le="0.8"}[30m])) / sum by (app) (rate(llm_groundedness_count[30m]))) > 0.2
+        for: 10m
+        labels: { severity: warning }
+        annotations: { summary: "More than 20% of {{ $labels.app }} answers are poorly grounded" }
+      - alert: HighLatencyP95
+        expr: histogram_quantile(0.95, sum by (le, app) (rate(llm_latency_seconds_bucket[10m]))) > 4
+        for: 10m
+        labels: { severity: warning }
+      - alert: SpendSpike
+        expr: sum by (app) (increase(llm_cost_usd_total[1h])) > 5
+        labels: { severity: critical }
+        annotations: { summary: "{{ $labels.app }} spent more than $5 in an hour" }

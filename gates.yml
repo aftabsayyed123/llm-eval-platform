@@ -1,0 +1,10 @@
+# Quality gates checked in CI on every pull request
+min:
+  judge_overall: 3.8
+  groundedness: 0.85
+  keyword_recall: 0.6
+max:
+  latency_p95: 2000
+max_regression:
+  judge_overall: 0.2
+  groundedness: 0.05

@@ -1,0 +1,46 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LLM_MODE: fake
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+
+  quality-gate:
+    # Example of the gate a product team would add: evaluate the candidate and block the merge if quality drops.
+    runs-on: ubuntu-latest
+    needs: test
+    timeout-minutes: 15
+    env:
+      LLM_MODE: fake                 # set OPENAI_API_KEY as a secret and remove this line to judge with a real model
+      DATABASE_URL: sqlite:///ci.sqlite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Baseline
+        run: python -m evalkit run --dataset datasets/support_qa.jsonl --target demo-extractive | tee baseline.txt
+      - name: Candidate
+        run: python -m evalkit run --dataset datasets/support_qa.jsonl --target demo-extractive | tee candidate.txt
+      - name: Gate
+        run: |
+          BASE=$(head -1 baseline.txt | cut -d' ' -f2)
+          CAND=$(head -1 candidate.txt | cut -d' ' -f2)
+          python -m evalkit compare $BASE $CAND --html report.html
+          python -m evalkit gate $CAND --baseline $BASE --config gates.yml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: eval-report, path: report.html }
