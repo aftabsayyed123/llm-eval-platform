@@ -1,0 +1,10 @@
+# Quality gates for SupportPilot (dataset: datasets/supportpilot_qa.jsonl)
+min:
+  groundedness: 0.85       # answers must stay inside the knowledge base
+  keyword_recall: 0.7      # key facts (e.g. "refuse", "free") must be mentioned
+  judge_overall: 3.5
+max:
+  latency_p95: 8000        # ms, real model + retrieval
+max_regression:
+  groundedness: 0.05
+  judge_overall: 0.3

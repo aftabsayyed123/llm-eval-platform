@@ -50,6 +50,21 @@ python -m evalkit calibrate
 
 To evaluate a real service, use the `http` target (`TARGET_URL`, `TARGET_API_KEY`, `TARGET_FIELD`), for example SupportPilot's `/answer` endpoint. With `OPENAI_API_KEY` set, the judge uses `JUDGE_MODEL` (default `gpt-4o`).
 
+## Connecting SupportPilot
+
+**Offline eval.** `scripts/import_supportpilot.py` turns SupportPilot's `eval_set.json` and knowledge files into
+`datasets/supportpilot_qa.jsonl` (21 cases; answerable ones carry their knowledge sections as context).
+
+```bash
+export TARGET_URL=http://127.0.0.1:8000/answer TARGET_API_KEY=<SupportPilot key>
+python -m evalkit run --dataset datasets/supportpilot_qa.jsonl --target http      # → run id
+python -m evalkit gate <run id> --config gates_supportpilot.yml
+```
+
+**Live monitoring.** SupportPilot's `monitoring.py` sends every answered question (with the excerpts it used,
+tokens and cost) to `POST /traces` when `EVALKIT_URL` and `EVALKIT_API_KEY` are set in its `.env`.
+`GET /monitor/supportpilot` then shows groundedness, cost, latency and alerts.
+
 ## Monitoring stack
 
 ```bash
