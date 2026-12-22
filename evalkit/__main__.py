@@ -70,4 +70,7 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
+    # Read .env only when run from the command line (tests call main() directly and stay offline).
+    from dotenv import load_dotenv
+    load_dotenv()
     sys.exit(main())
