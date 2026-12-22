@@ -88,4 +88,7 @@ if __name__ == "__main__":
     # Read .env only when run from the command line (tests call main() directly and stay offline).
     from dotenv import load_dotenv
     load_dotenv()
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except ValueError as error:          # e.g. unknown run id, or runs that can't be compared fairly
+        sys.exit(f"evalkit: {error}")

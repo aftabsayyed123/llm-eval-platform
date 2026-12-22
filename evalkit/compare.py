@@ -11,7 +11,8 @@ def compare_runs(session, baseline_id: str, candidate_id: str, key: str = "judge
     if baseline is None or candidate is None:
         raise ValueError("Unknown run id")
     if baseline.dataset_version != candidate.dataset_version:
-        raise ValueError("Runs used different dataset versions; the comparison would not be fair")
+        raise ValueError("Runs used different dataset versions; the comparison would not be fair. "
+                         "Run the baseline again on the current dataset, then compare.")
     a = {r.item_id: r for r in results_for(session, baseline_id)}
     b = {r.item_id: r for r in results_for(session, candidate_id)}
     shared = [i for i in a if i in b]
