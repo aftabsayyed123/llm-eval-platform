@@ -70,7 +70,7 @@ tokens and cost) to `POST /traces` when `EVALKIT_URL` and `EVALKIT_API_KEY` are 
 ```bash
 cp .env.example .env        # EVALKIT_API_KEY, POSTGRES_PASSWORD, GRAFANA_PASSWORD
 docker compose up -d --build
-EVALKIT_API_KEY=... python simulate_traffic.py --url http://127.0.0.1:8003 --minutes 10
+EVALKIT_API_KEY=... python simulate_traffic.py --url http://127.0.0.1:8003 --minutes 10   # app label: supportpilot-simulated
 # Grafana http://127.0.0.1:3000 → "LLM quality & cost"   Prometheus http://127.0.0.1:9090/alerts
 ```
 
@@ -114,3 +114,14 @@ gates.yml · simulate_traffic.py · .github/workflows/ci.yml (tests + quality-ga
 - The human labels in `judge_labels.jsonl` are illustrative. Replace them with labels from your own reviewers before trusting a judge.
 - Lexical groundedness misses paraphrased support and paraphrased hallucinations; the LLM judge's groundedness score covers that, at a cost.
 - Prometheus counters live in the API process. Run one API replica, or use the multiprocess mode of `prometheus_client`.
+
+## Demo video (automatic)
+`demo/record_demo.py` drives Chrome through the whole story and saves an MP4 with captions; the commands shown are
+really executed: a real SupportPilot evaluation and quality gate → a simulated bad release blocked by the gate →
+the comparison report naming the invented sentences → live questions in SupportPilot → the live health check →
+the Grafana dashboard (with a few minutes of simulated traffic, labelled `supportpilot-simulated`).
+
+```bash
+pip install playwright imageio-ffmpeg
+python demo/record_demo.py --pace 1.3      # → demo/output/evalkit_demo.mp4 + timeline.txt (voice-over script)
+```

@@ -7,3 +7,4 @@ __pycache__/
 datasets/candidates.jsonl
 reports/*
 !reports/example_comparison.html
+demo/output/

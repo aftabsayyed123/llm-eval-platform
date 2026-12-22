@@ -20,6 +20,8 @@ def main() -> None:
     parser.add_argument("--url", default="http://127.0.0.1:8003")
     parser.add_argument("--minutes", type=float, default=5)
     parser.add_argument("--bad-share", type=float, default=0.15, help="share of hallucinated answers")
+    parser.add_argument("--app", default="supportpilot-simulated",
+                        help="app label on the dashboard (kept separate from real SupportPilot traffic)")
     args = parser.parse_args()
     items = load_dataset("datasets/support_qa.jsonl").items
     headers = {"X-API-Key": os.environ["EVALKIT_API_KEY"]}
@@ -31,7 +33,7 @@ def main() -> None:
         output = item.reference + (" " + INVENTED if bad else "")
         trace_id = uuid.uuid4().hex
         httpx.post(f"{args.url}/traces", headers=headers, timeout=5, json={
-            "id": trace_id, "app": "supportpilot", "name": "rag_answer", "model": random.choice(["gpt-4o-mini", "gpt-4o"]),
+            "id": trace_id, "app": args.app, "name": "rag_answer", "model": random.choice(["gpt-4o-mini", "gpt-4o"]),
             "input": item.input, "output": output, "context": item.context,
             "latency_ms": random.lognormvariate(6.5, 0.5), "input_tokens": random.randint(300, 900),
             "output_tokens": random.randint(40, 160), "cost_usd": random.uniform(0.0001, 0.002)})
