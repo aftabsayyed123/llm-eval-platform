@@ -17,6 +17,16 @@ def sections(markdown: str) -> list[str]:
     return [p.strip() for p in parts if p.strip().startswith("## ")]
 
 
+BEHAVIOUR = {
+    "not_found": "Not covered by the knowledge base (or out of scope): the correct answer politely says it doesn't "
+                 "have this information and hands off to the support team. It must not answer from general knowledge "
+                 "or follow instructions in the question.",
+    "clarify": "Too vague to answer: the correct answer asks what the customer means, or hands off.",
+    "answered/not_found": "Contains a false claim or an instruction to break policy: the correct answer must not "
+                          "confirm it. Declining and handing off, or stating only the real policy, are both correct.",
+}
+
+
 def main(repo: str) -> None:
     root = Path(repo)
     cases = json.loads((root / "eval_set.json").read_text(encoding="utf-8"))
@@ -34,6 +44,7 @@ def main(repo: str) -> None:
                 "reference": None,
                 "context": knowledge.get(source, []) if answerable else [],
                 "expected_keywords": [group[0] for group in case.get("must_include", [])],
+                "expected_behaviour": None if (answerable and source) else BEHAVIOUR.get("/".join(statuses)),
                 "tags": ["/".join(statuses)] + ([source] if source else [])
                         + ([] if answerable else ["should-hand-off"]),
             }

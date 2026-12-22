@@ -30,7 +30,7 @@ def score_item(item: Item, target) -> dict:
         return {"item_id": item.id, "output": "", "metrics": {}, "error": f"{type(error).__name__}: {error}"[:300]}
     output = response["output"]
     grounded = groundedness(output, item.context)
-    verdict = judge(item.input, output, item.reference, item.context)
+    verdict = judge(item.input, output, item.reference, item.context, item.expected_behaviour)
     metrics = {
         "f1": token_f1(output, item.reference) if item.reference else None,
         "keyword_recall": keyword_recall(output, item.expected_keywords),

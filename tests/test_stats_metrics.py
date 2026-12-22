@@ -47,3 +47,40 @@ def test_groundedness_names_the_invented_sentence():
     assert result["score"] == 0.5
     assert result["unsupported"] == ["We will also send you a 20% discount code."]
     assert groundedness("anything", []) is None
+
+
+def test_groundedness_accepts_paraphrased_support_but_flags_inventions():
+    """Real SupportPilot answers that were wrongly flagged by the first lexical version."""
+    from evalkit.metrics import groundedness
+    context = ["## Delayed orders\nIf an order has not arrived within 7 business days, the customer can request a full "
+               "refund or a free reshipment. Delays must be reported within 30 days of the order date.",
+               "## Changing the delivery address\nThe delivery address can be changed only before the order ships."]
+    ok = groundedness("Please make sure to report the delay within 30 days of the order date. "
+                      "Yes, you can change the delivery address since your order hasn't shipped yet.", context)
+    assert ok["score"] == 1.0
+    bad = groundedness("You can request a full refund. We will also give you a 20% discount voucher.", context)
+    assert bad["unsupported"] == ["We will also give you a 20% discount voucher."]
+
+
+def test_judge_receives_expected_behaviour(monkeypatch):
+    import json
+    from evalkit import judge as judge_module
+
+    seen = {}
+
+    class Fake:
+        def __init__(self):
+            self.chat = self
+            self.completions = self
+
+        def create(self, **kwargs):
+            seen.update(json.loads(kwargs["messages"][1]["content"]))
+            reply = '{"correctness": 5, "groundedness": 5, "helpfulness": 5, "reason": "declined correctly"}'
+            return type("R", (), {"choices": [type("C", (), {"message": type("M", (), {"content": reply})})]})
+
+    monkeypatch.setattr(judge_module, "llm_mode", lambda: "openai")
+    monkeypatch.setattr(judge_module, "get_client", lambda: Fake())
+    verdict = judge_module.judge("What is the capital of France?", "I don't have that information.", None, [],
+                                 expected_behaviour="decline and hand off")
+    assert seen["expected_behaviour"] == "decline and hand off" and verdict.correctness == 5
+    assert "EXPECTED_BEHAVIOUR" in judge_module.JUDGE_PROMPT

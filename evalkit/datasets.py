@@ -13,6 +13,7 @@ class Item(BaseModel):
     reference: str | None = None              # the ideal answer, if known
     context: list[str] = Field(default_factory=list)   # documents the answer must be grounded in
     expected_keywords: list[str] = Field(default_factory=list)
+    expected_behaviour: str | None = None     # when there is no reference answer, e.g. "decline and hand off"
     tags: list[str] = Field(default_factory=list)
 
 
