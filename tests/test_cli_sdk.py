@@ -18,3 +18,10 @@ def test_sdk_without_url_does_nothing_and_returns_the_result():
     def answer(question):
         return {"output": f"echo {question}"}
     assert answer("hi") == {"output": "echo hi"}
+
+
+def test_latest_and_previous_shortcuts():
+    assert main(["run", "--dataset", "datasets/support_qa.jsonl", "--target", "demo-extractive"]) == 0
+    assert main(["run", "--dataset", "datasets/support_qa.jsonl", "--target", "demo-chatty"]) == 0
+    assert main(["gate", "latest", "--baseline", "previous", "--config", "gates.yml"]) == 1   # chatty fails vs extractive
+    assert main(["compare", "previous", "latest"]) == 0

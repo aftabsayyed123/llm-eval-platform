@@ -58,7 +58,7 @@ To evaluate a real service, use the `http` target (`TARGET_URL`, `TARGET_API_KEY
 ```bash
 export TARGET_URL=http://127.0.0.1:8000/answer TARGET_API_KEY=<SupportPilot key>
 python -m evalkit run --dataset datasets/supportpilot_qa.jsonl --target http      # → run id
-python -m evalkit gate <run id> --config gates_supportpilot.yml
+python -m evalkit gate latest --config gates_supportpilot.yml
 ```
 
 **Live monitoring.** SupportPilot's `monitoring.py` sends every answered question (with the excerpts it used,
