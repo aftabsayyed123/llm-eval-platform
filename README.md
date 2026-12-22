@@ -2,7 +2,7 @@
 
 Measure LLM quality **before** release and watch it **after** release.
 
-**▶ [Watch the 2:34 demo video](docs/video/evalkit_demo.mp4)**: recorded on real runs, with captions.
+**▶ [Watch the 2:34 demo video](docs/video/evalkit_demo.mp4)** · [what it shows](#demo-video)
 
 - **Offline evals:** versioned datasets, deterministic metrics, claim-level groundedness, a rubric LLM judge **calibrated against human labels**, run comparisons with **paired-bootstrap confidence intervals**, and an HTML report.
 - **CI quality gate:** a pull request fails if quality drops significantly or falls below a floor.
@@ -10,6 +10,23 @@ Measure LLM quality **before** release and watch it **after** release.
 - **Feedback loop:** thumbs-down answers are harvested into new test cases, so the next change is tested on real failures.
 
 ![Comparison report](docs/report.png)
+
+## Demo video
+
+**▶ [Watch it here (2:34)](docs/video/evalkit_demo.mp4)**: Measuring my SupportPilot agent before a release, blocking a bad release in the quality gate, then watching live answers after release.
+
+| Time | What you see |
+| --- | --- |
+| 0:05 | Before release: SupportPilot is asked 21 known customer questions and every answer is scored |
+| 0:23 | Groundedness is plain code (share of sentences backed by the knowledge base); a GPT-4o judge, calibrated on human labels, scores correctness |
+| 0:28 | The quality gate: the same check every pull request must pass in CI |
+| 0:32 | A simulated bad release: a version that adds friendly but invented promises |
+| 0:57 | The gate blocks it: groundedness and judge scores dropped, and the drop is statistically significant |
+| 1:07 | The HTML report: a metric is "worse" only if its 95% bootstrap interval excludes zero |
+| 1:13 | …and it names the exact invented sentences |
+| 1:23 | After release: customers chat with SupportPilot and every answer is sent to the platform |
+| 1:49 | Each answer is scored live: groundedness, latency, cost, thumbs-down rate |
+| 2:11 | Grafana: requests, spend, p95 latency and poorly-grounded answers per app, with alerts |
 
 ## The loop
 
