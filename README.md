@@ -2,6 +2,8 @@
 
 Measure LLM quality **before** release and watch it **after** release.
 
+**▶ [Watch the 2:34 demo video](docs/video/evalkit_demo.mp4)**: recorded on real runs, with captions.
+
 - **Offline evals:** versioned datasets, deterministic metrics, claim-level groundedness, a rubric LLM judge **calibrated against human labels**, run comparisons with **paired-bootstrap confidence intervals**, and an HTML report.
 - **CI quality gate:** a pull request fails if quality drops significantly or falls below a floor.
 - **Production monitoring:** apps send traces (one decorator); the platform scores them online, exposes **Prometheus** metrics for a provisioned **Grafana** dashboard and alerts, and can forward traces to **Langfuse**.
