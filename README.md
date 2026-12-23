@@ -58,7 +58,7 @@ https://github.com/user-attachments/assets/7a777f72-51e8-4c5e-92d7-76a2e1dc0022
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-python -m pytest -q                                                   # 21 tests, offline
+python -m pytest -q                                                   # 24 tests, offline
 
 python -m evalkit run --dataset datasets/support_qa.jsonl --target demo-extractive   # → run id A
 python -m evalkit run --dataset datasets/support_qa.jsonl --target demo-chatty       # → run id B
