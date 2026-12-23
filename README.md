@@ -2,7 +2,7 @@
 
 Measure LLM quality **before** release and watch it **after** release.
 
-**▶ [Watch the 2:34 demo video](docs/video/evalkit_demo.mp4)** · [what it shows](#demo-video)
+**▶ [Watch the 2:34 demo video](#demo-video)**: it plays right here on this page
 
 - **Offline evals:** versioned datasets, deterministic metrics, claim-level groundedness, a rubric LLM judge **calibrated against human labels**, run comparisons with **paired-bootstrap confidence intervals**, and an HTML report.
 - **CI quality gate:** a pull request fails if quality drops significantly or falls below a floor.
@@ -13,7 +13,9 @@ Measure LLM quality **before** release and watch it **after** release.
 
 ## Demo video
 
-**▶ [Watch it here (2:34)](docs/video/evalkit_demo.mp4)**: Measuring my SupportPilot agent before a release, blocking a bad release in the quality gate, then watching live answers after release.
+https://github.com/user-attachments/assets/7a777f72-51e8-4c5e-92d7-76a2e1dc0022
+
+**What you see (2:34, [download the file](docs/video/evalkit_demo.mp4)):** Measuring my SupportPilot agent before a release, blocking a bad release in the quality gate, then watching live answers after release.
 
 | Time | What you see |
 | --- | --- |
